@@ -1,8 +1,8 @@
 # oblsk_vehicles
 
-Vehicle catalog (`base_vehicles`), per-instance vehicles (`vehicles`), fuel types, EAV tuning, and EAV handling (model defaults + instance overrides) for the Obelisk framework. Loads as part of `core`; restart `core` (or the whole server) to pick up changes.
+`oblsk_vehicles` provides vehicle definitions and owned instances, fuel types, EAV tuning and handling, and spawn-time state application. It loads as part of `core`; restart `core` or the server after changing module code.
 
-See [Vehicle module design](https://github.com/Obelisk-Framework/core/blob/main/docs/superpowers/specs/2026-08-10-vehicle-module-design.md) for the full architecture.
+See the [Vehicles module documentation](http://obelisk-framework.org/modules/vehicles) for the schema, ownership, tuning, handling, spawning, and current gaps.
 
 ## License
 

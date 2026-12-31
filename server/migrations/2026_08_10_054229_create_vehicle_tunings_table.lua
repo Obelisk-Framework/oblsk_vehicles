@@ -3,7 +3,7 @@ return {
     up = function()
         Schema.create('vehicle_tunings', function(table)
             table:id()
-            table:integer('vehicle_id')
+            table:uuid('vehicle_id')
             table:string('key', 100)
             table:json('value'):nullable()
             table:timestamps()

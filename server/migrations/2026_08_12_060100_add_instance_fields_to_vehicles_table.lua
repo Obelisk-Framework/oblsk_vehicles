@@ -13,7 +13,7 @@ return {
             table:string('display_name', 100):nullable()
             table:float('fuel_level'):default(100):nullable()
             table:boolean('stored'):default(1):nullable()
-            table:integer('garage_id'):nullable()
+            table:uuid('garage_id'):nullable()
             table:boolean('favorite'):default(0):nullable()
         end)
 

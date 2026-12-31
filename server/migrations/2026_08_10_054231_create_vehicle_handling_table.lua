@@ -4,7 +4,7 @@ return {
         Schema.create('vehicle_handling', function(table)
             table:id()
             table:string('owner_type', 50)
-            table:integer('owner_id')
+            table:uuid('owner_id')
             table:string('field', 100)
             table:float('value')
             table:timestamps()

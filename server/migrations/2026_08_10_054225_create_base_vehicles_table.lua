@@ -11,7 +11,7 @@ return {
             table:boolean('has_glove_compartment'):default(0):nullable()
             table:float('glove_compartment_size'):nullable()
             table:integer('glove_compartment_slots'):nullable()
-            table:integer('fuel_type_id'):nullable()
+            table:uuid('fuel_type_id'):nullable()
             table:float('tank_size'):nullable()
             table:float('fuel_consumption_rate'):nullable()
             table:integer('seats'):default(4)

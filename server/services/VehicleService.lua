@@ -15,7 +15,7 @@ local function isTruthyFlag(v)
     return v == true or v == 1 or v == '1'
 end
 
---- @param vehicleId number
+--- @param vehicleId string
 --- @param coords table { x, y, z, heading }
 function VehicleService.spawn(vehicleId, coords)
     local vehicle = Vehicle:find(vehicleId)
@@ -63,7 +63,7 @@ end
 --- Reverse lookup of activeNetIds — small map (one entry per currently
 --- spawned Obelisk vehicle), a linear scan is fine.
 --- @param netId number
---- @return number|nil vehicleId
+--- @return string|nil vehicleId
 function VehicleService.findVehicleIdByNetId(netId)
     for vehicleId, id in pairs(VehicleService.activeNetIds) do
         if id == netId then return vehicleId end
@@ -90,7 +90,7 @@ function VehicleService.listAll()
 end
 
 --- Despawns the vehicle if currently spawned, then deletes its row.
---- @param vehicleId number
+--- @param vehicleId string
 --- @return boolean
 function VehicleService.deleteById(vehicleId)
     local netId = VehicleService.activeNetIds[vehicleId]
@@ -109,7 +109,7 @@ end
 --- Moves a currently-spawned vehicle to the given coords. No-ops (with a
 --- reason) if the vehicle isn't spawned — spawning one just to move it is
 --- Garage-tab territory, not this slice.
---- @param vehicleId number
+--- @param vehicleId string
 --- @param coords table { x, y, z }
 --- @return boolean, string|nil reason
 function VehicleService.teleportToCoords(vehicleId, coords)
@@ -129,7 +129,7 @@ end
 --- and, if the vehicle is currently spawned, pushes the change live to
 --- every client so the stall loop can start/stop immediately instead of
 --- waiting for a respawn.
---- @param vehicleId number
+--- @param vehicleId string
 --- @param contaminated boolean
 function VehicleService.setFuelContaminated(vehicleId, contaminated)
     QueryBuilder.new('vehicles'):where('id', vehicleId):update({ fuel_contaminated = contaminated and 1 or 0 })
@@ -164,7 +164,7 @@ function VehicleService.listBaseVehicles()
 end
 
 --- @param attributes table see BaseVehicle.fillable for accepted keys; `model` is required and must be unique
---- @return number|nil id, string|nil reason
+--- @return string|nil id, string|nil reason
 function VehicleService.createBaseVehicle(attributes)
     if not attributes.model or attributes.model == '' then
         return nil, 'Model is required'
@@ -183,7 +183,7 @@ end
 --- of it the way ItemService.binding()/Config.Requires keys off base_items.name),
 --- so every fillable field is editable -- kept as an explicit whitelist
 --- constant anyway, for consistency with that established convention.
---- @param baseVehicleId number
+--- @param baseVehicleId string
 --- @param attributes table any of BaseVehicle.fillable
 --- @return boolean
 local EDITABLE_BASE_VEHICLE_FIELDS = {
@@ -207,7 +207,7 @@ end
 
 --- Refuses to delete a base_vehicle still referenced by an owned `vehicles`
 --- row, mirroring ItemService's "refuse if still in use" pattern.
---- @param baseVehicleId number
+--- @param baseVehicleId string
 --- @return boolean, string|nil reason
 function VehicleService.deleteBaseVehicle(baseVehicleId)
     local inUse = QueryBuilder.new('vehicles'):where('base_vehicle_id', baseVehicleId):first()
